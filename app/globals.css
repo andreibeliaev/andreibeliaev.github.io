@@ -234,6 +234,14 @@ body {
   background: rgb(0 0 0 / 85%);
 }
 
+/* Stop the page behind an open media dialog from scrolling. Only the vertical
+   axis is locked: when both axes are hidden, Chrome shrinks a video's native
+   controls to the visible width of a pinch-zoomed page, so the play bar ends
+   short of the video's right edge. */
+html:has(.media-dialog[open]) {
+  overflow-y: hidden;
+}
+
 .media-dialog :focus-visible {
   outline-color: #ffffff;
 }

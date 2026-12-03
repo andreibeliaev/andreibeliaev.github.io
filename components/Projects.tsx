@@ -154,13 +154,8 @@ export default function Projects() {
   useEffect(() => {
     const dialog = dialogRef.current;
     if (!isOpen || !dialog) return;
-    const previousOverflow = document.body.style.overflow;
     dialog.showModal();
-    document.body.style.overflow = "hidden";
-    return () => {
-      dialog.close();
-      document.body.style.overflow = previousOverflow;
-    };
+    return () => dialog.close();
   }, [isOpen]);
 
   const current = lightbox?.items[lightbox.index];
